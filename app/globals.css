@@ -1,26 +1,31 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --water-deep: #0D9488;
+  --water-light: #06B6D4;
+  --water-soft: #ECFEFF;
+  --knowledge-gold: #F59E0B;
+  --text-dark: #1E293B;
+  --text-light: #64748B;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.bg-water-deep { background-color: #0D9488; }
+.bg-water-light { background-color: #06B6D4; }
+.bg-water-soft { background-color: #ECFEFF; }
+.bg-knowledge-gold { background-color: #F59E0B; }
+.text-water-deep { color: #0D9488; }
+.text-knowledge-gold { color: #F59E0B; }
+.text-text-light { color: #64748B; }
+.text-text-dark { color: #1E293B; }
+
+@keyframes wave {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-25%) translateY(10px); }
+  100% { transform: translateX(-50%) translateY(0); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-wave {
+  animation: wave 8s ease-in-out infinite;
 }
